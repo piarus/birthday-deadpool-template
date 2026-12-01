@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0a0a0c">
+    <meta name="description" content="Sebuah buku kenangan ulang tahun untuk manusia favoritku.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Top Secret: Buka Ini Sekarang">
+    <meta property="og:description" content="Selamat ulang tahun. Ini ruang kecil yang aku siapkan khusus untuk merayakan kehadiranmu.">
+    <meta property="og:image" content="./assets/favicon.jpg">
+    
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Top Secret: Buka Ini Sekarang">
+    <meta name="twitter:description" content="Selamat ulang tahun. Ini ruang kecil yang aku siapkan khusus untuk merayakan kehadiranmu.">
+    <meta name="twitter:image" content="./assets/favicon.jpg">
+    
+    <title>Birthday</title>
+    <link rel="icon" type="image/x-icon" href="/assets/favicon.jpg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Comic+Neue:wght@400;700&family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap"
+    rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+    <!-- LOADING SCREEN -->
+    <div id="preloader" class="preloader" role="status" aria-live="polite" aria-label="Memuat cerita kenangan">
+        <div class="preloader-inner">
+            <button type="button" class="preloader-emblem" id="preloaderEmblem" aria-label="Ketuk emblem">
+                <svg viewBox="0 0 100 100" fill="none" aria-hidden="true">
+                    <circle class="loader-ring" cx="50" cy="50" r="44" stroke="#e62429" stroke-width="2" />
+                    <path class="loader-heart"
+                        d="M50 74C50 74 23 56.5 23 38.5C23 30.5 29.2 24.5 36.8 24.5C41.8 24.5 46.5 27.1 50 31.3C53.5 27.1 58.2 24.5 63.2 24.5C70.8 24.5 77 30.5 77 38.5C77 56.5 50 74 50 74Z"
+                        stroke="#f1eee6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span class="preloader-percent" id="preloaderPercent">0%</span>
+            </button>
+            <div class="preloader-kicker">PREPARING SURPRISE</div>
+            <p class="preloader-text" id="preloaderText">Menyiapkan lembaran cerita…</p>
+        </div>
+    </div>
+    
+    <canvas id="ambientBg" class="ambient-bg fixed inset-0 w-full h-full pointer-events-none"
+        aria-hidden="true"></canvas>
+    <main class="relative isolate">
+        <section class="surprise" id="surprise" aria-label="Kotak kejutan ulang tahun">
+            <div class="surprise-grid">
+                <div class="surprise-copy">
+                    <div class="surprise-kicker">TOP SECRET BIRTHDAY MISSION</div>
+                    <h1 class="surprise-title">A LITTLE<br>BOX OF <em>LOVE.</em></h1>
+                    <p class="surprise-lede">Ada sesuatu buat kamu di dalam kotak ini. <strong>Tenang, bukan
+                            tagihan.</strong></p>
+                    <p class="surprise-hint" id="surpriseHint" aria-live="polite"><span class="hint-circle">↗</span>
+                        Psst… klik kotaknya, sayang!</p>
+                </div>
+                <div class="surprise-visual">
+                    <div class="burst-label" aria-hidden="true">SURPRISE!<br>OR IS IT? ✦</div>
+                    <!-- GANTI GAMBAR KEJUTAN DI SINI: isi URL surpriseImage di blok konfigurasi JavaScript. Disarankan PNG transparan. -->
+                    <div class="surprise-pop" id="surprisePop" aria-live="polite">
+                        <div class="pop-placeholder" id="surprisePlaceholder"><svg viewBox="0 0 64 64" fill="none"
+                                aria-hidden="true">
+                                <rect x="6" y="8" width="52" height="48" rx="7" stroke-width="1.5" />
+                                <circle cx="43" cy="23" r="5" stroke-width="1.5" />
+                                <path d="m8 47 15-16 10 10 7-7 16 15" stroke-width="1.5" />
+                            </svg><span>[ PLACEHOLDER GAMBAR DEADPOOL ]</span><small>PNG transparan milikmu di sini
+                                ♡</small></div><img id="surpriseImage" alt="Kejutan ulang tahun">
+                    </div>
+                    <div class="spring-coil" aria-hidden="true"></div>
+                    <button class="gift-button" id="giftButton" aria-label="Buka kotak kejutan"
+                        aria-expanded="false"><span class="gift-lid" aria-hidden="true"></span><span class="gift-body"
+                            aria-hidden="true"><span class="gift-emblem">♥</span></span><span class="gift-crank"
+                            aria-hidden="true"></span></button>
+                </div>
+            </div>
+            <footer class="surprise-foot">
+                <span>HANDLE WITH LOVE</span>
+                <span>MADE FOR MY FAVORITE PERSON</span>
+            </footer>
+        </section>
+
+        <div id="secondPage" hidden>
+            <section class="hero relative overflow-hidden" id="cover" aria-label="Sampul ulang tahun">
+                <div class="hero-main">
+                    <div class="hero-copy relative z-10">
+                        <div class="eyebrow">Untuk manusia favoritku</div>
+                        <h1>Selamat ulang tahun,<br><em>manusia favoritku</em></h1>
+                        <p class="hero-sub">Usia bertambah satu tahun, tetap jadi orang favoritku.</p>
+                        <button class="cta" id="openBook">Baca kisah kita <span class="arrow"
+                                aria-hidden="true">→</span></button>
+                        <p class="action-note">Semoga kamu selalu dilindungi</p>
+                    </div>
+                    <div class="hero-art relative">
+                        <div class="hero-spread" role="img"
+                            aria-label="Pratinjau buku kenangan dengan cerita hari pertama bertemu">
+                            <div class="hero-page hero-photo-page">
+                                <span class="hero-page-meta">Today is Your Day</span>
+                                <div class="hero-photo-slot"
+                                    style="background: url('/assets/hero-image.png') center / cover no-repeat;"
+                                    aria-hidden="true">
+                                </div>
+                                <span class="hero-photo-caption">Where it all began</span>
+                            </div>
+                            <div class="hero-page hero-note-page">
+                                <span class="hero-page-meta">15 Des 2026</span>
+                                <h2>Your Special Chapter</h2>
+                                <p>Terima kasih sudah hadir di hidupku</p>
+                                <span class="hero-note-signature">Always, yours</span>
+                            </div>
+                        </div>
+                        <button class="hero-quote" id="speech" aria-label="Tampilkan catatan lain">
+                            <span class="hero-quote-label">Notes</span>
+                            <span>Katanya dia bikin buku kenangan romantis di bawah. Cih, sok puitis, tapi klik aja
+                                tombolnya.</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="hero-foot"><span>Ditulis dengan sayang, disimpan untuk selamanya</span><span
+                        class="scroll-hint">Lihat cerita <b aria-hidden="true">↓</b></span><span>Sejak kita
+                        bertemu</span></div>
+            </section>
+            <section class="sketch-section relative overflow-hidden" id="sketchbook"
+                aria-label="Buku kenangan interaktif">
+                <div class="music-widget" id="musicWidget">
+                    <button type="button" class="vinyl-btn" id="musicToggle" aria-label="Putar musik"
+                        aria-pressed="false" title="Putar musik">
+                        <span class="vinyl-disc" aria-hidden="true"><span class="vinyl-center"></span></span>
+                    </button>
+                    <span class="music-copy"><strong>CARELESS WHISPER</strong><span>George Michael ·
+                            cuplikan</span><span class="music-status" id="musicStatus" aria-live="polite">Klik untuk
+                            putar</span><a
+                            href="https://music.apple.com/us/album/careless-whisper/429945575?i=429945616"
+                            target="_blank" rel="noopener noreferrer">Apple Music</a></span>
+                </div>
+
+                <header class="section-head relative z-10">
+                    <div class="mini-label">Babak demi babak</div>
+                    <h2>Our little <i>story</i></h2>
+                    <p>Tentang hal-hal sederhana yang terasa istimewa karena dijalani bersamamu.</p>
+                </header>
+                <nav class="chapter-nav flex items-center" aria-label="Indeks bab"><button data-index="0"
+                        class="active">Chapter 1</button><button data-index="1">Chapter 2</button><button
+                        data-index="2">Chapter 3</button><button data-index="3">Chapter 4</button><button
+                        data-index="4">Chapter 5</button>
+                </nav>
+                <div class="mobile-tabs" aria-label="Pilih sisi halaman"><button data-side="photo"
+                        class="active">Foto</button><button data-side="story">Cerita</button></div>
+                <div class="book-stage relative mx-auto" id="bookStage"><button class="book-arrow prev" id="prev"
+                        aria-label="Halaman sebelumnya">‹</button>
+                    <div class="book-viewport" id="bookViewport" aria-label="Area tampilan sketchbook">
+                        <div class="book-sizer" id="bookSizer">
+                            <div class="book-wrap" id="bookWrap">
+                                <div class="book mobile-photo" id="book" aria-live="polite"></div>
+                            </div>
+                        </div>
+                    </div><button class="book-arrow next" id="next" aria-label="Halaman berikutnya">›</button>
+                </div>
+                <p class="book-scroll-note">Gulir isi halaman · saat diperbesar, geser area buku untuk melihat
+                    seluruhnya</p>
+                <div class="book-controls flex flex-wrap items-center justify-center">
+                    <div class="control-group"><button id="zoomOut" aria-label="Perkecil buku">−</button><button
+                            id="zoomIn" aria-label="Perbesar buku">+</button><span id="zoomRead">100%</span></div>
+                    <div class="counter"><span id="pageNumber">01</span> / 05 <span id="sideIndicator"></span></div>
+                    <div class="control-group"><span class="keyboard-hint">← → untuk membalik</span><button
+                            id="lensToggle" aria-pressed="false">Kaca pembesar: mati</button></div><span
+                        class="lens-hint" id="lensHint" hidden>Seret kaca pembesar di dalam area buku; matikan untuk
+                        membaca tanpa halangan.</span>
+                    <div class="page-turn-help">Geser kiri atau kanan untuk membalik · seret kaca pembesar untuk
+                        mengintip
+                    </div>
+                </div>
+                <footer class="section-footer flex justify-between"><span>Our little story · Arsip
+                        kenangan</span><span>Dibuat untukmu, selalu</span></footer>
+            </section>
+        </div><!-- /secondPage: ucapan + sketchbook -->
+    </main>
+    <div class="lens" id="lens" tabindex="0"
+        aria-label="Kaca pembesar, seret atau gunakan tombol panah untuk menggeser">
+        <div class="lens-view" id="lensView"></div><span class="lens-label">1.8×</span><span class="lens-handle"
+            aria-hidden="true"></span>
+    </div>
+    <audio id="backgroundMusic" preload="none" playsinline></audio>
+    <div id="confetti" aria-hidden="true"></div>
+    <div class="slash-overlay" id="slashOverlay" aria-hidden="true"><svg viewBox="0 0 1000 700"
+            preserveAspectRatio="none">
+            <path class="slash-line" d="M-100 650 Q470 390 1100 45" stroke="#e62429" stroke-width="36" />
+            <path class="slash-line" d="M-100 650 Q470 390 1100 45" stroke="#fff8ec" stroke-width="5" />
+        </svg></div>
+
+</body>
+
+</html>
