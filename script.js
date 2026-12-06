@@ -86,12 +86,12 @@ const memoryPages = [
     caption: "A note just for you",
   },
 ];
-const surpriseImage = "/assets/surprise-image.png";
+const surpriseImage = "assets/surprise-image.png";
 // Audio resmi berupa cuplikan Apple Music, bukan lagu penuh / open source.
 // Ganti dengan URL atau path file audio yang kamu punya hak pakai jika ingin versi penuh.
 const musicUrl =
   //   "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/7c/bb/d8/7cbbd80c-29a1-6142-d0f3-de33e8569a0e/mzaf_12978360432335063808.plus.aac.p.m4a";
-  "/assets/music.mp3";
+  "assets/music.mp3";
 const musicTargetVolume = 0.65;
 /* ═══════════════════════════════════════════════════════════════ */
 const $ = (s) => document.querySelector(s);
