@@ -32,17 +32,10 @@
   }
 })();
 
-/* ═══════════════════════════════════════════════════════════════
-           KONFIGURASI KENANGAN — EDIT TEKS DAN URL FOTO DI SINI
-           Isi image dengan URL foto, misalnya: "https://.../foto.jpg".
-           Kosongkan image untuk mempertahankan placeholder. Tanggal dan
-           cerita di bawah hanyalah contoh; ubah sesuka hati.
-           ═══════════════════════════════════════════════════════════════ */
 const memoryPages = [
-  // Ganti image dengan URL foto kenangan; biarkan kosong untuk slot foto.
   {
     image: "assets/image1.jpg",
-    date: "12 Nov 2024",
+    date: "18 Nov 2026",
     title: "The day we met",
     story:
       "Katanya cuma ketemu biasa. Eh, kok sekarang jadi manusia favoritku? Kamu datang dengan gaya cool, aku datang dengan seribu cerita. Semesta ternyata suka komedi romantis juga.",
@@ -51,7 +44,7 @@ const memoryPages = [
   },
   {
     image: "assets/image2.jpg",
-    date: "24 Des 2024",
+    date: "19 Nov 2026",
     title: "A little adventure",
     story:
       "Pelukanmu hangat. Sehangat Sop Iga sapi yang dulu mamaku sering buat. Aneh tapi ini kenyataan. Untuk awal pertemuan, seharusnya pelukan itu tak sehangat dan setulus itu, sayang.",
@@ -60,7 +53,7 @@ const memoryPages = [
   },
   {
     image: "assets/image3.jpg",
-    date: "14 Feb 2025",
+    date: "21 Nov 2026",
     title: "The little things",
     story:
       "Sayang, kamu memang tidak sempurna, namun kamu berusaha untuk jadi yang paling terbaik. Tidak hanya ragamu saja, namun hatimu juga terus kau rombak untuk jadi yahg paling terbaik. Aku sangat berterima kasih padamu.",
@@ -69,7 +62,7 @@ const memoryPages = [
   },
   {
     image: "assets/image4.jpg",
-    date: "18 Agu 2025",
+    date: "22 Nov 2026",
     title: "Still choosing you",
     story:
       "Untuk pertama kalinya aku dikenalkan kepada anggota keluarga pasanganku. Kamu dengan berani memperkenalkan aku kepada mama, papa, dan kakak perempuanmu. Kau bahkan terang-terangan mengakui aku adalah pasanganmu. Aku sangat bersyukur punya kamu.",
@@ -78,7 +71,7 @@ const memoryPages = [
   },
   {
     image: "assets/image5.jpg",
-    date: "15 Des 2025 - Hari ini dan selalu",
+    date: "3 Des 2026 - Hari ini dan selalu",
     title: "To my favorite human",
     story:
       "Asin, terima kasih sudah hadir di hidupku. Pertemuan yang tidak mewah, namun sangat berharga. Terima kasih setiap harinya sudah selalu menjadi ragam yang paling terbaik. Selalu mau mendengarkan dan belajar. Aku yakin, Tuhan selalu memberkati kamu dan aku di sini. Tuhan maha baik dan mengasihi, jadi aku mohon, kamu tetap di sini. Berjuang denganku sampai nanti.",
@@ -87,8 +80,6 @@ const memoryPages = [
   },
 ];
 const surpriseImage = "assets/surprise-image.png";
-// Audio resmi berupa cuplikan Apple Music, bukan lagu penuh / open source.
-// Ganti dengan URL atau path file audio yang kamu punya hak pakai jika ingin versi penuh.
 const musicUrl =
   //   "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/7c/bb/d8/7cbbd80c-29a1-6142-d0f3-de33e8569a0e/mzaf_12978360432335063808.plus.aac.p.m4a";
   "assets/music.mp3";
