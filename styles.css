@@ -2187,7 +2187,7 @@ a:focus-visible {
 }
 
 .comic-note:before {
-  content: "Catatan pinggir";
+  content: "Notes";
   display: block;
   margin-bottom: 4px;
   color: var(--white);

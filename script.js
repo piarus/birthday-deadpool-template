@@ -41,7 +41,7 @@
 const memoryPages = [
   // Ganti image dengan URL foto kenangan; biarkan kosong untuk slot foto.
   {
-    image: "",
+    image: "assets/image1.jpg",
     date: "12 Nov 2024",
     title: "The day we met",
     story:
@@ -50,39 +50,39 @@ const memoryPages = [
     caption: "Where it all began",
   },
   {
-    image: "",
+    image: "assets/image2.jpg",
     date: "24 Des 2024",
     title: "A little adventure",
     story:
-      "Petualangan kita: kamu tenang, aku heboh, lalu kita sama-sama bingung mau makan apa. Aneh ya, bahkan tersesat pun rasanya menyenangkan kalau partner-nya kamu.",
+      "Pelukanmu hangat. Sehangat Sop Iga sapi yang dulu mamaku sering buat. Aneh tapi ini kenyataan. Untuk awal pertemuan, seharusnya pelukan itu tak sehangat dan setulus itu, sayang.",
     comment: "Status misi: berhasil. Keputusan makan: masih loading.",
     caption: "Our kind of adventure",
   },
   {
-    image: "",
+    image: "assets/image3.jpg",
     date: "14 Feb 2025",
     title: "The little things",
     story:
-      "Aku suka semua hal kecil tentang kamu: senyummu, perhatian diam-diammu, dan wajah sok tidak terkesan waktu aku bertingkah lucu. Tenang, aku tahu kamu sayang. Aku punya bukti.",
+      "Sayang, kamu memang tidak sempurna, namun kamu berusaha untuk jadi yang paling terbaik. Tidak hanya ragamu saja, namun hatimu juga terus kau rombak untuk jadi yahg paling terbaik. Aku sangat berterima kasih padamu.",
     comment: "Cool di luar, marshmallow di dalam. Jangan bilang-bilang.",
     caption: "The everyday magic",
   },
   {
-    image: "",
+    image: "assets/image4.jpg",
     date: "18 Agu 2025",
     title: "Still choosing you",
     story:
-      "Di hari yang seru maupun yang bikin ingin rebahan, aku tetap pilih kamu. Berkali-kali. Walaupun kadang kamu cuma jawab “iya” untuk ceritaku sepanjang satu season drama.",
+      "Untuk pertama kalinya aku dikenalkan kepada anggota keluarga pasanganku. Kamu dengan berani memperkenalkan aku kepada mama, papa, dan kakak perempuanmu. Kau bahkan terang-terangan mengakui aku adalah pasanganmu. Aku sangat bersyukur punya kamu.",
     comment: "Dia dengar kok. Mungkin. Tapi pelukannya top tier.",
     caption: "You, me and everything",
   },
   {
-    image: "",
-    date: "Hari ini dan selalu",
+    image: "assets/image5.jpg",
+    date: "15 Des 2025 - Hari ini dan selalu",
     title: "To my favorite human",
     story:
-      "Selamat ulang tahun, sayangku yang paling cool. Semoga semua hal baik menemukan kamu, mimpimu satu-satu jadi nyata, dan kebahagiaanmu selalu punya alamat pulang. Terima kasih sudah jadi tempat favoritku. Aku sayang kamu, bahkan saat kamu pura-pura tidak gemas padaku.",
-    comment: "Tiup lilinnya, peluk orangnya, bagi kuenya. Prioritas.",
+      "Asin, terima kasih sudah hadir di hidupku. Pertemuan yang tidak mewah, namun sangat berharga. Terima kasih setiap harinya sudah selalu menjadi ragam yang paling terbaik. Selalu mau mendengarkan dan belajar. Aku yakin, Tuhan selalu memberkati kamu dan aku di sini. Tuhan maha baik dan mengasihi, jadi aku mohon, kamu tetap di sini. Berjuang denganku sampai nanti.",
+    comment: "Tiup lilinnya, peluk orangnya, bagi kuenya.",
     caption: "A note just for you",
   },
 ];
@@ -129,16 +129,11 @@ function render() {
   const n = String(index + 1).padStart(2, "0");
   const top = `<div class="page-top"><span>The Lovepool Files</span><span>Volume ${n}</span></div>`;
   const bottom = `<div class="page-bottom"><span>Our little story</span><b>${n} / 05</b></div>`;
-  let left;
-  if (index < 4) {
-    left = `<div class="page left">${top}<div class="photo-area"><div class="photo-frame"><div class="photo-placeholder">${photoIcon}<strong>Foto</strong></div></div></div><div class="photo-caption"><span>${escapeHTML(p.caption)}</span><span>Memories ${n}</span></div></div>`;
-  } else {
-    left = `<div class="page left closing-left">${top}<div class="closing-art"><p>You’re the cool one.<br>I’m the fun one.</p><small>Forever yours</small></div>${bottom}</div>`;
-  }
+  const left = `<div class="page left">${top}<div class="photo-area"><div class="photo-frame"><div class="photo-placeholder">${photoIcon}<strong>Foto</strong></div></div></div><div class="photo-caption"><span>${escapeHTML(p.caption)}</span><span>Memories ${n}</span></div></div>`;
   book.innerHTML =
     left +
     `<div class="page right story">${top}<div class="story-inner"><div class="date">${escapeHTML(p.date)}</div><h3>${escapeHTML(p.title)}</h3><div class="story-copy"><p>${escapeHTML(p.story)}</p></div><div class="divider"></div>${index === 4 ? '<button class="celebrate" id="celebrate">Rayakan ulang tahun</button>' : ""}</div><div class="comic-note">${escapeHTML(p.comment)}</div>${bottom}</div>`;
-  if (index < 4 && p.image.trim()) {
+  if (p.image.trim()) {
     const img = document.createElement("img");
     img.alt = `Foto pasangan, kenangan ${index + 1}`;
     img.src = p.image.trim();
@@ -364,39 +359,6 @@ function finishCurl(commit) {
       .querySelectorAll(".page")
       .forEach((page, i) => (page.scrollTop = f.scrollPositions[i] || 0));
   if (lensOn) positionLens(lensX, lensY);
-  if (commit) animatePageContent();
-}
-
-function animatePageContent() {
-  if (reduced) return;
-  const visiblePage = mobile()
-    ? book.querySelector(mobileSide === "photo" ? ".page.left" : ".page.right")
-    : book;
-  if (!visiblePage) return;
-  const items = Array.from(
-    visiblePage.querySelectorAll(
-      ".page-top,.photo-area,.photo-caption,.story-inner,.comic-note,.closing-art,.page-bottom",
-    ),
-  );
-  if (animeLib)
-    animeLib({
-      targets: items,
-      opacity: [0, 1],
-      translateY: [8, 0],
-      delay: animeLib.stagger(45),
-      duration: 420,
-      easing: "easeOutCubic",
-    });
-  else
-    items.forEach((el, i) =>
-      el.animate(
-        [
-          { opacity: 0, transform: "translateY(8px)" },
-          { opacity: 1, transform: "translateY(0)" },
-        ],
-        { duration: 380, delay: i * 35, easing: "ease-out" },
-      ),
-    );
 }
 function settleCurl(commit) {
   if (!flip) return;
