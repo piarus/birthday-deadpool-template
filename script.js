@@ -79,7 +79,7 @@ const memoryPages = [
     caption: "A note just for you",
   },
 ];
-const surpriseImage = "assets/surprise-image.png";
+const surpriseImage = "assets/surprise-image.svg";
 const musicUrl =
   //   "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/7c/bb/d8/7cbbd80c-29a1-6142-d0f3-de33e8569a0e/mzaf_12978360432335063808.plus.aac.p.m4a";
   "assets/music.mp3";
@@ -1236,7 +1236,7 @@ import("https://cdn.jsdelivr.net/npm/animejs@3.2.2/+esm")
   }
 
   const assetUrls = [
-    "/assets/hero.png",
+    "assets/hero-image.svg",
     surpriseImage,
     ...memoryPages.map((p) => p.image),
   ]
