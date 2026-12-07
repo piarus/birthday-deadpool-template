@@ -3054,7 +3054,7 @@ body {
 }
 
 .surprise:before {
-  content: "✳";
+  content: "none";
   position: absolute;
   right: -5%;
   top: 4%;
