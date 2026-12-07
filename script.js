@@ -56,7 +56,7 @@ const memoryPages = [
     date: "21 Nov 2026",
     title: "The little things",
     story:
-      "Sayang, kamu memang tidak sempurna, namun kamu berusaha untuk jadi yang paling terbaik. Tidak hanya ragamu saja, namun hatimu juga terus kau rombak untuk jadi yahg paling terbaik. Aku sangat berterima kasih padamu.",
+      "Sayang, kamu memang tidak sempurna, namun kamu berusaha untuk jadi yang paling terbaik. Tidak hanya ragamu saja, namun hatimu juga terus kau rombak untuk jadi yang paling terbaik. Aku sangat berterima kasih padamu.",
     comment: "Cool di luar, marshmallow di dalam. Jangan bilang-bilang.",
     caption: "The everyday magic",
   },
